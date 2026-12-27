@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+  <title>My Closet AI</title>
+  <meta name="description" content="Votre styliste personnel, privé et hors connexion.">
+  <meta name="theme-color" content="#FFFFFF">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="My Closet">
+  <meta name="format-detection" content="telephone=no">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="preload" href="fonts/hanken-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/app.css">
+  <link rel="modulepreload" href="js/app.js">
+  <link rel="modulepreload" href="js/store.js">
+  <link rel="modulepreload" href="js/db.js">
+  <link rel="modulepreload" href="js/ui.js">
+  <link rel="modulepreload" href="js/views/home.js">
+  <link rel="modulepreload" href="js/weather.js">
+  <link rel="modulepreload" href="js/stylist.js">
+  <link rel="modulepreload" href="js/words.js">
+  <link rel="modulepreload" href="js/data/catalog.js">
+  <link rel="modulepreload" href="js/colors.js">
+  <link rel="modulepreload" href="js/quality.js">
+  <link rel="modulepreload" href="js/artdirector.js">
+  <link rel="modulepreload" href="js/personal.js">
+  <link rel="modulepreload" href="js/skin.js">
+  <link rel="modulepreload" href="js/colorlab.js">
+  <link rel="modulepreload" href="js/score.js">
+  <link rel="modulepreload" href="js/data/rules.js">
+  <link rel="modulepreload" href="js/taste.js">
+  <link rel="modulepreload" href="js/needs.js">
+  <link rel="modulepreload" href="js/advice.js">
+  <link rel="modulepreload" href="js/components.js">
+  <link rel="modulepreload" href="js/board.js">
+  <link rel="modulepreload" href="js/backup.js">
+  <link rel="modulepreload" href="js/images.js">
+  <link rel="modulepreload" href="js/silhouette.js">
+  <link rel="modulepreload" href="js/views/atelier.js">
+  <link rel="modulepreload" href="js/views/today.js">
+  <link rel="modulepreload" href="js/compose.js">
+  <link rel="modulepreload" href="js/views/summary.js">
+</head>
+<body>
+  <div id="app" class="app">
+    <header class="topbar" id="topbar"></header>
+    <div id="head" class="head"></div>
+    <main id="view" class="view" tabindex="-1"></main>
+    <script>
+      // La couverture se dessine tout de suite, avant le reste de l'application
+      try {
+        if (localStorage.getItem('mca-cover') && /^(#\/accueil)?$/.test(location.hash)) {
+          document.body.classList.add('cover-on');
+          document.getElementById('view').innerHTML = '<div class="mag"><section class="cover" style="--pbg:#E4E4E2;--pfg:#141413"><div class="masthead" aria-hidden="true">CLOSET</div></section></div>';
+        }
+      } catch (e) { /* facultatif */ }
+    </script>
+    <nav class="tabbar" id="tabbar" aria-label="Navigation principale">
+      <a href="#/accueil" data-tab="accueil"><span>Aujourd’hui</span></a>
+      <a href="#/dressing" data-tab="dressing"><span>Dressing</span></a>
+      <a href="#/styliste" data-tab="styliste"><span>Styliste</span></a>
+      <a href="#/tenues" data-tab="tenues"><span>Tenues</span></a>
+      <a href="#/profil" data-tab="profil"><span>Profil</span></a>
+    </nav>
+  </div>
+  <div id="sheet-root"></div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <noscript>My Closet AI nécessite JavaScript.</noscript>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
